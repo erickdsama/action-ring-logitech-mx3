@@ -75,7 +75,7 @@ tienes Solaar instalado, su regla ya basta.
     cargo build --release
     ./target/release/actions-ring --install
 
-Necesita Rust 1.89 o posterior. No hacen falta bibliotecas de desarrollo: todo
+Necesita Rust 1.95 o posterior. No hacen falta bibliotecas de desarrollo: todo
 lo gráfico se carga al ejecutarse.
 
 ## Configuración

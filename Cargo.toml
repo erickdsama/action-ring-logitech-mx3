@@ -6,7 +6,7 @@ description = "Menú circular en el cursor para mouse Logitech MX en Linux (Wayl
 license = "MIT"
 repository = "https://github.com/erickdsama/action-ring-logitech-mx3"
 readme = "README.md"
-rust-version = "1.89"
+rust-version = "1.95"
 
 [dependencies]
 anyhow = "1"

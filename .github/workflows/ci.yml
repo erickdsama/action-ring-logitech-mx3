@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@1.89
+      - uses: dtolnay/rust-toolchain@1.95
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --locked
 
@@ -39,4 +39,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y desktop-file-utils appstream systemd
       - run: desktop-file-validate packaging/org.actionsring.ActionsRing.desktop
       - run: appstreamcli validate --no-net --explain packaging/org.actionsring.ActionsRing.metainfo.xml
-      - run: systemd-analyze verify --user packaging/actions-ring.service || systemd-analyze verify packaging/actions-ring.service
+      - name: Verificar el servicio
+        run: |
+          # systemd comprueba que el programa exista; basta un sustituto.
+          sudo install -m755 /bin/true /usr/bin/actions-ring
+          systemd-analyze verify --user packaging/actions-ring.service
