@@ -1,0 +1,3 @@
+post_install() {
+    echo "Abre «Actions Ring» y pulsa Instalar para que arranque con tu sesión."
+}

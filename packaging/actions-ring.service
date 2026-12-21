@@ -1,0 +1,13 @@
+[Unit]
+Description=Actions Ring para mouse Logitech MX
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/actions-ring --background
+Restart=on-failure
+RestartSec=3
+KillMode=process
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,61 @@
+[package]
+name = "actions-ring"
+version = "0.1.0"
+edition = "2024"
+description = "Menú circular en el cursor para mouse Logitech MX en Linux (Wayland)"
+license = "MIT"
+repository = "https://github.com/erickdsama/action-ring-logitech-mx3"
+readme = "README.md"
+rust-version = "1.89"
+
+[dependencies]
+anyhow = "1"
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+signal-hook = "0.4"
+# La 6 eliminó la API síncrona (zbus::blocking).
+zbus = "5"
+resvg = "0.51"
+smithay-client-toolkit = { version = "0.21", default-features = false, features = ["calloop"] }
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "wayland", "default_fonts"] }
+ksni = { version = "0.3.9", default-features = false, features = ["blocking", "async-io"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", default-features = false }
+
+[package.metadata.deb]
+name = "actions-ring"
+section = "utils"
+priority = "optional"
+depends = "$auto"
+recommends = "libwayland-client0, libxkbcommon0, libegl1"
+extended-description = "Al presionar el botón de gestos de un mouse Logitech MX aparece un anillo de acciones junto al cursor, que cambia según la app activa. Requiere un escritorio Wayland con layer-shell (KDE Plasma, Sway, Hyprland, niri...)."
+maintainer-scripts = "packaging/debian"
+assets = [
+    ["target/release/actions-ring", "usr/bin/", "755"],
+    ["packaging/70-actions-ring.rules", "usr/lib/udev/rules.d/", "644"],
+    ["packaging/actions-ring.service", "usr/lib/systemd/user/", "644"],
+    ["packaging/org.actionsring.ActionsRing.desktop", "usr/share/applications/", "644"],
+    ["packaging/org.actionsring.ActionsRing.metainfo.xml", "usr/share/metainfo/", "644"],
+    ["README.md", "usr/share/doc/actions-ring/", "644"],
+]
+
+[package.metadata.generate-rpm]
+summary = "Anillo de acciones en el cursor para mouse Logitech MX"
+post_install_script = "udevadm control --reload-rules >/dev/null 2>&1 || :; udevadm trigger --subsystem-match=hidraw >/dev/null 2>&1 || :"
+assets = [
+    { source = "target/release/actions-ring", dest = "/usr/bin/actions-ring", mode = "755" },
+    { source = "packaging/70-actions-ring.rules", dest = "/usr/lib/udev/rules.d/70-actions-ring.rules", mode = "644" },
+    { source = "packaging/actions-ring.service", dest = "/usr/lib/systemd/user/actions-ring.service", mode = "644" },
+    { source = "packaging/org.actionsring.ActionsRing.desktop", dest = "/usr/share/applications/org.actionsring.ActionsRing.desktop", mode = "644" },
+    { source = "packaging/org.actionsring.ActionsRing.metainfo.xml", dest = "/usr/share/metainfo/org.actionsring.ActionsRing.metainfo.xml", mode = "644" },
+    { source = "LICENSE", dest = "/usr/share/licenses/actions-ring/LICENSE", doc = true, mode = "644" },
+]
+
+[package.metadata.generate-rpm.requires]
+glibc = "*"

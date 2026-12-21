@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Actions Ring
+Comment=Anillo de acciones para mouse Logitech MX
+Exec=actions-ring
+Icon=input-mouse
+Categories=Utility;Settings;
+Keywords=anillo;acciones;logitech;mouse;ratón;mx master;atajos;gestos;
+StartupWMClass=org.actionsring.ActionsRing

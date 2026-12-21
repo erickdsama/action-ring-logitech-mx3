@@ -1,0 +1,5 @@
+# actions-ring: permite al usuario de la sesión leer y configurar mouse
+# Logitech (HID++), por receptor USB o Bluetooth. Va en /usr/lib/udev/rules.d/
+# o /etc/udev/rules.d/; luego: udevadm control --reload && udevadm trigger
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0005:046D:*", TAG+="uaccess"

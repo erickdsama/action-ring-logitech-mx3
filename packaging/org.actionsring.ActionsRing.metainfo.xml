@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.actionsring.ActionsRing</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Actions Ring</name>
+  <summary>Anillo de acciones en el cursor para mouse Logitech MX</summary>
+  <description>
+    <p>
+      Al presionar el botón de gestos de un mouse Logitech MX aparece un anillo
+      de acciones junto al cursor, que cambia según la app activa: atajos de
+      teclado, comandos, páginas web, multimedia y acciones del escritorio.
+    </p>
+  </description>
+  <launchable type="desktop-id">org.actionsring.ActionsRing.desktop</launchable>
+  <url type="homepage">https://github.com/erickdsama/action-ring-logitech-mx3</url>
+  <url type="bugtracker">https://github.com/erickdsama/action-ring-logitech-mx3/issues</url>
+  <developer id="io.github.erickdsama">
+    <name>erickdsama</name>
+  </developer>
+  <categories>
+    <category>Utility</category>
+    <category>Settings</category>
+  </categories>
+  <keywords>
+    <keyword>logitech</keyword>
+    <keyword>mouse</keyword>
+  </keywords>
+  <supports>
+    <control>pointing</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-21"/>
+  </releases>
+</component>

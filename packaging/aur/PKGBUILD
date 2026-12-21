@@ -1,0 +1,40 @@
+# Maintainer: erickdsama
+pkgname=actions-ring
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Anillo de acciones en el cursor para mouse Logitech MX (Wayland)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/erickdsama/action-ring-logitech-mx3"
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'wayland' 'libxkbcommon' 'libglvnd')
+makedepends=('cargo')
+install=actions-ring.install
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "action-ring-logitech-mx3-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "action-ring-logitech-mx3-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable CARGO_TARGET_DIR=target
+    cargo build --frozen --release
+}
+
+check() {
+    cd "action-ring-logitech-mx3-$pkgver"
+    cargo test --frozen
+}
+
+package() {
+    cd "action-ring-logitech-mx3-$pkgver"
+    install -Dm755 target/release/actions-ring "$pkgdir/usr/bin/actions-ring"
+    install -Dm644 packaging/70-actions-ring.rules "$pkgdir/usr/lib/udev/rules.d/70-actions-ring.rules"
+    install -Dm644 packaging/actions-ring.service "$pkgdir/usr/lib/systemd/user/actions-ring.service"
+    install -Dm644 packaging/org.actionsring.ActionsRing.desktop "$pkgdir/usr/share/applications/org.actionsring.ActionsRing.desktop"
+    install -Dm644 packaging/org.actionsring.ActionsRing.metainfo.xml "$pkgdir/usr/share/metainfo/org.actionsring.ActionsRing.metainfo.xml"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

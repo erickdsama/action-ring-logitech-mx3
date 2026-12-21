@@ -1,0 +1,267 @@
+# Configuración de actions-ring. Se edita aquí o con la ventana de actions-ring.
+# Los cambios se aplican al abrir el anillo; el de `button`, al reiniciar.
+
+# Botón del mouse que abre el anillo. 0x00C3 es el botón de gestos (pulgar).
+# Para ver los de tu mouse: actions-ring --probe
+button = 0x00C3
+
+# De 2 a 12 acciones, en sentido horario empezando por arriba. Cada una lleva
+# `label`, `icon` (nombre de icono del sistema o ruta a un SVG/PNG) y UNA de:
+#   command = "..."            se ejecuta con sh
+#   url     = "https://..."    se abre en el navegador
+#   media   = "play-pause"    multimedia en cualquier reproductor: play-pause,
+#     next, previous o stop
+#   kde     = "componente/atajo"   acción global de KDE; para listarlas:
+#     busctl --user call org.kde.kglobalaccel /component/kwin \
+#       org.kde.kglobalaccel.Component shortcutNames
+#   keys    = "ctrl+shift+t"   atajo para la app activa; varios separados por
+#     espacio se envían en orden. Teclas: letras, números, f1-f24, enter, tab,
+#     esc, space, plus, left, right, up, down, home, end, pageup, pagedown,
+#     insert, delete, backspace; con ctrl, shift, alt y super.
+
+# --- Anillo general: se usa cuando ningún perfil corresponde ---
+
+[[action]]
+label = "Capturar región"
+icon = "transform-crop"
+command = "spectacle --region"
+
+[[action]]
+label = "Siguiente"
+icon = "media-skip-forward"
+kde = "mediacontrol/nextmedia"
+
+[[action]]
+label = "Subir volumen"
+icon = "audio-volume-high"
+kde = "kmix/increase_volume"
+
+[[action]]
+label = "Terminal"
+icon = "utilities-terminal"
+command = "konsole"
+
+[[action]]
+label = "Reproducir / Pausa"
+icon = "media-playback-start"
+kde = "mediacontrol/playpausemedia"
+
+[[action]]
+label = "Vista general"
+icon = "view-grid"
+kde = "kwin/Overview"
+
+[[action]]
+label = "Bajar volumen"
+icon = "audio-volume-low"
+kde = "kmix/decrease_volume"
+
+[[action]]
+label = "Anterior"
+icon = "media-skip-backward"
+kde = "mediacontrol/previousmedia"
+
+# --- Perfiles por app ---
+# Reemplazan al anillo general mientras una de sus `apps` está activa. Gana el
+# primero que coincida; un * al final acepta cualquier terminación. Para saber
+# el nombre de una app: actions-ring --window
+
+[[profile]]
+name = "Navegador"
+apps = ["firefox*", "google-chrome", "chromium", "brave-browser"]
+
+[[profile.action]]
+label = "Nueva pestaña"
+icon = "tab-new"
+keys = "ctrl+t"
+
+[[profile.action]]
+label = "Adelante"
+icon = "go-next"
+keys = "alt+right"
+
+[[profile.action]]
+label = "Pestaña siguiente"
+icon = "arrow-right-double"
+keys = "ctrl+tab"
+
+[[profile.action]]
+label = "Recargar"
+icon = "view-refresh"
+keys = "ctrl+r"
+
+[[profile.action]]
+label = "Cerrar pestaña"
+icon = "tab-close"
+keys = "ctrl+w"
+
+[[profile.action]]
+label = "Reabrir pestaña"
+icon = "edit-undo"
+keys = "ctrl+shift+t"
+
+[[profile.action]]
+label = "Pestaña anterior"
+icon = "arrow-left-double"
+keys = "ctrl+shift+tab"
+
+[[profile.action]]
+label = "Atrás"
+icon = "go-previous"
+keys = "alt+left"
+
+[[profile]]
+name = "Konsole"
+apps = ["org.kde.konsole"]
+
+[[profile.action]]
+label = "Nueva pestaña"
+icon = "tab-new"
+keys = "ctrl+shift+t"
+
+[[profile.action]]
+label = "Copiar"
+icon = "edit-copy"
+keys = "ctrl+shift+c"
+
+[[profile.action]]
+label = "Pestaña siguiente"
+icon = "arrow-right-double"
+keys = "shift+right"
+
+[[profile.action]]
+label = "Pegar"
+icon = "edit-paste"
+keys = "ctrl+shift+v"
+
+[[profile.action]]
+label = "Buscar"
+icon = "edit-find"
+keys = "ctrl+shift+f"
+
+[[profile.action]]
+label = "Pestaña anterior"
+icon = "arrow-left-double"
+keys = "shift+left"
+
+[[profile]]
+name = "Kitty"
+apps = ["kitty"]
+
+[[profile.action]]
+label = "Nueva pestaña"
+icon = "tab-new"
+keys = "ctrl+shift+t"
+
+[[profile.action]]
+label = "Copiar"
+icon = "edit-copy"
+keys = "ctrl+shift+c"
+
+[[profile.action]]
+label = "Pestaña siguiente"
+icon = "arrow-right-double"
+keys = "ctrl+shift+right"
+
+[[profile.action]]
+label = "Pegar"
+icon = "edit-paste"
+keys = "ctrl+shift+v"
+
+[[profile.action]]
+label = "Dividir"
+icon = "view-split-left-right"
+keys = "ctrl+shift+enter"
+
+[[profile.action]]
+label = "Pestaña anterior"
+icon = "arrow-left-double"
+keys = "ctrl+shift+left"
+
+[[profile]]
+name = "Archivos"
+apps = ["org.kde.dolphin"]
+
+[[profile.action]]
+label = "Subir carpeta"
+icon = "go-up"
+keys = "alt+up"
+
+[[profile.action]]
+label = "Adelante"
+icon = "go-next"
+keys = "alt+right"
+
+[[profile.action]]
+label = "Nueva pestaña"
+icon = "tab-new"
+keys = "ctrl+t"
+
+[[profile.action]]
+label = "Vista dividida"
+icon = "view-split-left-right"
+keys = "f3"
+
+[[profile.action]]
+label = "Buscar"
+icon = "edit-find"
+keys = "ctrl+f"
+
+[[profile.action]]
+label = "Ver ocultos"
+icon = "view-hidden"
+keys = "ctrl+h"
+
+[[profile.action]]
+label = "Panel terminal"
+icon = "utilities-terminal"
+keys = "f4"
+
+[[profile.action]]
+label = "Atrás"
+icon = "go-previous"
+keys = "alt+left"
+
+[[profile]]
+name = "LibreOffice"
+apps = ["libreoffice*", "soffice*"]
+
+[[profile.action]]
+label = "Guardar"
+icon = "document-save"
+keys = "ctrl+s"
+
+[[profile.action]]
+label = "Rehacer"
+icon = "edit-redo"
+keys = "ctrl+y"
+
+[[profile.action]]
+label = "Copiar"
+icon = "edit-copy"
+keys = "ctrl+c"
+
+[[profile.action]]
+label = "Pegar"
+icon = "edit-paste"
+keys = "ctrl+v"
+
+[[profile.action]]
+label = "Buscar"
+icon = "edit-find"
+keys = "ctrl+f"
+
+[[profile.action]]
+label = "Negrita"
+icon = "format-text-bold"
+keys = "ctrl+b"
+
+[[profile.action]]
+label = "Cursiva"
+icon = "format-text-italic"
+keys = "ctrl+i"
+
+[[profile.action]]
+label = "Deshacer"
+icon = "edit-undo"
+keys = "ctrl+z"
